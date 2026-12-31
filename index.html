@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFBatch — Offline PDF Merge &amp; Split</title>
+<meta name="description" content="Offline PDF tool: add multiple PDFs, reorder, merge, split by range or every N pages, extract pages, rotate and delete pages, export locally. No uploads, no account, no subscription.">
+<meta name="theme-color" content="#17324f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>PDFBatch</h1>
+    <p class="tag">Offline PDF merge &amp; split — your files never leave this device.</p>
+    <p class="price">USD 6.99 one-time purchase (Microsoft Store) · No subscription · No account · No uploads · No ads</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>Add PDFs</h2>
+    <div id="dropZone" tabindex="0">
+      <p><strong>Drag &amp; drop PDF files here</strong></p>
+      <p>or</p>
+      <label class="btn primary" for="fileInput">Add PDF files</label>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+      <p class="hint">Multiple files keep the order shown below. Everything runs locally in this page.</p>
+    </div>
+    <div class="row">
+      <button id="sampleBtn" type="button">Load sample PDFs</button>
+      <button id="clearBtn" type="button">Clear all</button>
+      <span id="fileCount" aria-live="polite">0 files</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Files in merge order</h2>
+    <ol id="fileList" class="files"></ol>
+    <p id="emptyFiles" class="hint">No files yet. Add PDFs above, or load the samples to try every action.</p>
+  </section>
+
+  <section class="card">
+    <h2>Pages — <span id="selectedFileName">no file selected</span></h2>
+    <p class="hint">Select a file, then rotate or delete its pages. Merge, split and extract all use these edits. Page numbers below are the original numbers.</p>
+    <div id="pageList" class="pages"></div>
+    <p id="emptyPages" class="hint">No file selected.</p>
+  </section>
+
+  <section class="card">
+    <h2>Merge &amp; split</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>Merge</h3>
+        <p>Merge all files in list order, applying page rotations and deletions.</p>
+        <label class="check"><input id="compressInput" type="checkbox"> Compress output (basic, object streams)</label>
+        <button id="mergeBtn" class="btn primary" type="button">Merge PDFs</button>
+      </div>
+      <div class="panel">
+        <h3>Split / extract</h3>
+        <p>Target file: <span id="splitTarget">none selected</span></p>
+        <label for="splitMode">Split mode</label>
+        <select id="splitMode">
+          <option value="range" selected>By page range / list (one file)</option>
+          <option value="every">Every N pages (multiple files)</option>
+          <option value="each">Each page separate (multiple files)</option>
+        </select>
+        <label for="splitRange">Pages for range mode, e.g. 1-2,4</label>
+        <input id="splitRange" type="text" value="1-2">
+        <label for="splitN">Every N pages</label>
+        <input id="splitN" type="number" min="1" step="1" value="2">
+        <button id="splitBtn" type="button">Split PDF</button>
+        <label for="extractInput">Extract pages, e.g. 2,4-5</label>
+        <input id="extractInput" type="text" placeholder="2,4-5">
+        <button id="extractBtn" type="button">Extract pages</button>
+      </div>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="errorBox" class="error" role="alert"></div>
+  </section>
+
+  <section class="card narrow">
+    <h2>Deliberately narrow</h2>
+    <ul>
+      <li>Merge, split, extract, rotate and delete pages — that is the whole job.</li>
+      <li>No OCR, no text editing, no signing, no AI, no full PDF editor.</li>
+      <li>Offline after first load. No account, no tracking, nothing is uploaded.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap foot">
+  <p>PDFBatch by Moza Creator · <a href="PRIVACY.md">Privacy</a> · Works entirely on your device.</p>
+</footer>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
